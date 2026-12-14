@@ -18,7 +18,7 @@ class Problema1Test {
     private static final LocalDateTime ENTRADA = LocalDateTime.of(2026, 11, 24, 10, 0);
     private static final double DELTA = 0.001;
 
-    private final Problema1 problema = new Problema1();
+    private final CalculadoraAparcamiento problema = new CalculadoraAparcamiento();
 
     private void comprobar(String entrada, String salida, long minutos, String esperado) {
         LocalDateTime fEntrada = entrada.equals("null") ? null : ENTRADA;

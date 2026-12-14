@@ -7,35 +7,26 @@ public class CalculadoraAparcamiento {
     public double calcularPrecio(LocalDateTime entrada, LocalDateTime salida) {
 
         if (entrada == null || salida == null) {
-            throw new IllegalArgumentException("Las fechas no pueden ser nulas");
+            throw new IllegalArgumentException("Fecha nula");
         }
 
         if (salida.isBefore(entrada)) {
-            throw new IllegalArgumentException("La salida no puede ser anterior a la entrada");
+            throw new IllegalArgumentException("Salida anterior a entrada");
         }
 
         long minutos = Duration.between(entrada, salida).toMinutes();
-        double precio = 0;
-        boolean primerDia = true;
 
-        // Calculamos el precio por periodos de 24 horas
-        while (minutos > 0) {
-
-            long minutosDia = Math.min(minutos, 1440);
-            long minutosCobrar = minutosDia;
-
-            // Los primeros 30 minutos son gratuitos
-            if (primerDia) {
-                minutosCobrar = Math.max(0, minutosDia - 30);
-                primerDia = false;
-            }
-
-            // Máximo de 20 euros por cada periodo de 24 horas
-            precio += Math.min(minutosCobrar * 0.05, 20);
-
-            minutos -= minutosDia;
+        if (minutos <= 30) {
+            return 0;
         }
 
-        return Math.round(precio * 100.0) / 100.0;
+        long dias = minutos / 1440; // días completos de 24 h
+        long resto = minutos % 1440; // minutos del último día incompleto
+
+        if (dias == 0) {
+            resto -= 30; // los 30 gratis solo cuentan una vez
+        }
+
+        return dias * 20.0 + Math.min(resto * 0.05, 20.0);
     }
 }
